@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIS 2026 · Comisiones</title>
+  <style>
+    :root{
+      --fondo:#f4f5f7;
+      --blanco:#ffffff;
+      --texto:#1f2a37;
+      --texto-suave:#5b6676;
+      --borde:#d9dee5;
+      --acento:#9f283b;
+      --acento-oscuro:#7f1f2f;
+      --acento-claro:#f7e9ec;
+      --sombra:0 8px 24px rgba(15,35,55,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Aptos","Segoe UI",Arial,sans-serif;
+      background:var(--fondo);
+      color:var(--texto);
+    }
+    .wrap{
+      width:min(1280px, calc(100% - 32px));
+      margin:24px auto;
+      background:var(--blanco);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--sombra);
+    }
+    .hero{
+      padding:40px 36px;
+      background:
+        linear-gradient(rgba(20,14,16,.50), rgba(20,14,16,.62)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color:#fff;
+    }
+    .hero-panel{
+      max-width:760px;
+      background:rgba(159,40,59,.94);
+      padding:22px 24px;
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+    .hero-kicker{
+      margin:0 0 10px 0;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      opacity:.95;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(34px, 5vw, 58px);
+      line-height:1.03;
+      letter-spacing:-1px;
+    }
+    .hero-text-box{
+      margin-top:18px;
+      max-width:980px;
+      background:rgba(20,14,16,.46);
+      border:1px solid rgba(255,255,255,.16);
+      padding:20px 22px;
+      box-shadow:0 10px 30px rgba(0,0,0,.16);
+      backdrop-filter:blur(3px);
+      -webkit-backdrop-filter:blur(3px);
+    }
+    .hero-sub{
+      margin:0;
+      font-size:18px;
+      line-height:1.6;
+      color:#fff;
+    }
+    .content{padding:28px;}
+    .card-wrap{
+      background:#fff;
+      border:1px solid var(--borde);
+      border-radius:20px;
+      padding:24px;
+    }
+    .card-wrap h2{
+      margin:0 0 12px 0;
+      font-size:28px;
+      line-height:1.1;
+      color:#34171e;
+    }
+    .card-wrap p{
+      margin:0 0 16px 0;
+      font-size:16px;
+      line-height:1.7;
+      color:var(--texto-suave);
+    }
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .search{
+      width:min(340px, 100%);
+      border:1px solid #d8c3c9;
+      border-radius:12px;
+      padding:12px 14px;
+      font-size:15px;
+      font-family:inherit;
+      color:#36252a;
+      background:#fff;
+    }
+    .count{
+      font-size:14px;
+      color:#6b575d;
+      font-weight:700;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+    .card{
+      display:block;
+      text-decoration:none;
+      border:1px solid var(--borde);
+      border-radius:18px;
+      padding:20px;
+      background:#fcfafb;
+      transition:all .2s ease;
+      color:inherit;
+    }
+    .card:hover{
+      transform:translateY(-2px);
+      border-color:#d7b6bf;
+      box-shadow:0 8px 18px rgba(159,40,59,.08);
+    }
+    .tag{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:var(--acento-claro);
+      color:#7f1f2f;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+    .card h3{
+      margin:0 0 8px 0;
+      font-size:22px;
+      line-height:1.2;
+      color:#5a2430;
+    }
+    .card p{
+      margin:0;
+      font-size:15px;
+      line-height:1.6;
+      color:var(--texto-suave);
+    }
+    .note{
+      margin-top:18px;
+      padding:16px 18px;
+      border-left:6px solid var(--acento);
+      background:var(--acento-claro);
+      border-radius:14px;
+      color:#5a3942;
+      font-size:15px;
+      line-height:1.65;
+    }
+    @media (max-width:980px){
+      .grid{grid-template-columns:repeat(2, 1fr)}
+    }
+    @media (max-width:700px){
+      .grid{grid-template-columns:1fr}
+      .wrap{width:100%; margin:0; border-radius:0;}
+      .hero{padding:20px}
+      .content{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-panel">
+        <p class="hero-kicker">CIS 2026</p>
+        <h1>Índice de comisiones</h1>
+      </div>
+
+      <div class="hero-text-box">
+        <p class="hero-sub">
+          En esta página vas a encontrar el acceso a las 78 comisiones del Curso Inicial de Socialización. Los enlaces están listos con una estructura correlativa para facilitar la organización del repositorio.
+        </p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card-wrap">
+        <h2>Comisiones</h2>
+        <p>
+          Cada botón apunta a un archivo con este formato: <strong>comision01.html</strong>, <strong>comision02.html</strong>, <strong>comision03.html</strong> y así sucesivamente hasta la comisión 78.
+        </p>
+
+        <div class="topbar">
+          <input id="search" class="search" type="text" placeholder="Buscar comisión…" aria-label="Buscar comisión" />
+          <div class="count">Total: 78 comisiones</div>
+        </div>
+
+        <div class="grid" id="grid">
+
+          <a class="card" href="comision01.html">
+            <span class="tag">Comisión 1</span>
+            <h3>Comisión 1</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 1.</p>
+          </a>
+          <a class="card" href="comision02.html">
+            <span class="tag">Comisión 2</span>
+            <h3>Comisión 2</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 2.</p>
+          </a>
+          <a class="card" href="comision03.html">
+            <span class="tag">Comisión 3</span>
+            <h3>Comisión 3</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 3.</p>
+          </a>
+          <a class="card" href="comision04.html">
+            <span class="tag">Comisión 4</span>
+            <h3>Comisión 4</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 4.</p>
+          </a>
+          <a class="card" href="comision05.html">
+            <span class="tag">Comisión 5</span>
+            <h3>Comisión 5</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 5.</p>
+          </a>
+          <a class="card" href="comision06.html">
+            <span class="tag">Comisión 6</span>
+            <h3>Comisión 6</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 6.</p>
+          </a>
+          <a class="card" href="comision07.html">
+            <span class="tag">Comisión 7</span>
+            <h3>Comisión 7</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 7.</p>
+          </a>
+          <a class="card" href="comision08.html">
+            <span class="tag">Comisión 8</span>
+            <h3>Comisión 8</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 8.</p>
+          </a>
+          <a class="card" href="comision09.html">
+            <span class="tag">Comisión 9</span>
+            <h3>Comisión 9</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 9.</p>
+          </a>
+          <a class="card" href="comision10.html">
+            <span class="tag">Comisión 10</span>
+            <h3>Comisión 10</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 10.</p>
+          </a>
+          <a class="card" href="comision11.html">
+            <span class="tag">Comisión 11</span>
+            <h3>Comisión 11</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 11.</p>
+          </a>
+          <a class="card" href="comision12.html">
+            <span class="tag">Comisión 12</span>
+            <h3>Comisión 12</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 12.</p>
+          </a>
+          <a class="card" href="comision13.html">
+            <span class="tag">Comisión 13</span>
+            <h3>Comisión 13</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 13.</p>
+          </a>
+          <a class="card" href="comision14.html">
+            <span class="tag">Comisión 14</span>
+            <h3>Comisión 14</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 14.</p>
+          </a>
+          <a class="card" href="comision15.html">
+            <span class="tag">Comisión 15</span>
+            <h3>Comisión 15</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 15.</p>
+          </a>
+          <a class="card" href="comision16.html">
+            <span class="tag">Comisión 16</span>
+            <h3>Comisión 16</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 16.</p>
+          </a>
+          <a class="card" href="comision17.html">
+            <span class="tag">Comisión 17</span>
+            <h3>Comisión 17</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 17.</p>
+          </a>
+          <a class="card" href="comision18.html">
+            <span class="tag">Comisión 18</span>
+            <h3>Comisión 18</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 18.</p>
+          </a>
+          <a class="card" href="comision19.html">
+            <span class="tag">Comisión 19</span>
+            <h3>Comisión 19</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 19.</p>
+          </a>
+          <a class="card" href="comision20.html">
+            <span class="tag">Comisión 20</span>
+            <h3>Comisión 20</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 20.</p>
+          </a>
+          <a class="card" href="comision21.html">
+            <span class="tag">Comisión 21</span>
+            <h3>Comisión 21</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 21.</p>
+          </a>
+          <a class="card" href="comision22.html">
+            <span class="tag">Comisión 22</span>
+            <h3>Comisión 22</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 22.</p>
+          </a>
+          <a class="card" href="comision23.html">
+            <span class="tag">Comisión 23</span>
+            <h3>Comisión 23</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 23.</p>
+          </a>
+          <a class="card" href="comision24.html">
+            <span class="tag">Comisión 24</span>
+            <h3>Comisión 24</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 24.</p>
+          </a>
+          <a class="card" href="comision25.html">
+            <span class="tag">Comisión 25</span>
+            <h3>Comisión 25</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 25.</p>
+          </a>
+          <a class="card" href="comision26.html">
+            <span class="tag">Comisión 26</span>
+            <h3>Comisión 26</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 26.</p>
+          </a>
+          <a class="card" href="comision27.html">
+            <span class="tag">Comisión 27</span>
+            <h3>Comisión 27</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 27.</p>
+          </a>
+          <a class="card" href="comision28.html">
+            <span class="tag">Comisión 28</span>
+            <h3>Comisión 28</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 28.</p>
+          </a>
+          <a class="card" href="comision29.html">
+            <span class="tag">Comisión 29</span>
+            <h3>Comisión 29</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 29.</p>
+          </a>
+          <a class="card" href="comision30.html">
+            <span class="tag">Comisión 30</span>
+            <h3>Comisión 30</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 30.</p>
+          </a>
+          <a class="card" href="comision31.html">
+            <span class="tag">Comisión 31</span>
+            <h3>Comisión 31</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 31.</p>
+          </a>
+          <a class="card" href="comision32.html">
+            <span class="tag">Comisión 32</span>
+            <h3>Comisión 32</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 32.</p>
+          </a>
+          <a class="card" href="comision33.html">
+            <span class="tag">Comisión 33</span>
+            <h3>Comisión 33</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 33.</p>
+          </a>
+          <a class="card" href="comision34.html">
+            <span class="tag">Comisión 34</span>
+            <h3>Comisión 34</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 34.</p>
+          </a>
+          <a class="card" href="comision35.html">
+            <span class="tag">Comisión 35</span>
+            <h3>Comisión 35</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 35.</p>
+          </a>
+          <a class="card" href="comision36.html">
+            <span class="tag">Comisión 36</span>
+            <h3>Comisión 36</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 36.</p>
+          </a>
+          <a class="card" href="comision37.html">
+            <span class="tag">Comisión 37</span>
+            <h3>Comisión 37</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 37.</p>
+          </a>
+          <a class="card" href="comision38.html">
+            <span class="tag">Comisión 38</span>
+            <h3>Comisión 38</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 38.</p>
+          </a>
+          <a class="card" href="comision39.html">
+            <span class="tag">Comisión 39</span>
+            <h3>Comisión 39</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 39.</p>
+          </a>
+          <a class="card" href="comision40.html">
+            <span class="tag">Comisión 40</span>
+            <h3>Comisión 40</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 40.</p>
+          </a>
+          <a class="card" href="comision41.html">
+            <span class="tag">Comisión 41</span>
+            <h3>Comisión 41</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 41.</p>
+          </a>
+          <a class="card" href="comision42.html">
+            <span class="tag">Comisión 42</span>
+            <h3>Comisión 42</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 42.</p>
+          </a>
+          <a class="card" href="comision43.html">
+            <span class="tag">Comisión 43</span>
+            <h3>Comisión 43</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 43.</p>
+          </a>
+          <a class="card" href="comision44.html">
+            <span class="tag">Comisión 44</span>
+            <h3>Comisión 44</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 44.</p>
+          </a>
+          <a class="card" href="comision45.html">
+            <span class="tag">Comisión 45</span>
+            <h3>Comisión 45</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 45.</p>
+          </a>
+          <a class="card" href="comision46.html">
+            <span class="tag">Comisión 46</span>
+            <h3>Comisión 46</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 46.</p>
+          </a>
+          <a class="card" href="comision47.html">
+            <span class="tag">Comisión 47</span>
+            <h3>Comisión 47</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 47.</p>
+          </a>
+          <a class="card" href="comision48.html">
+            <span class="tag">Comisión 48</span>
+            <h3>Comisión 48</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 48.</p>
+          </a>
+          <a class="card" href="comision49.html">
+            <span class="tag">Comisión 49</span>
+            <h3>Comisión 49</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 49.</p>
+          </a>
+          <a class="card" href="comision50.html">
+            <span class="tag">Comisión 50</span>
+            <h3>Comisión 50</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 50.</p>
+          </a>
+          <a class="card" href="comision51.html">
+            <span class="tag">Comisión 51</span>
+            <h3>Comisión 51</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 51.</p>
+          </a>
+          <a class="card" href="comision52.html">
+            <span class="tag">Comisión 52</span>
+            <h3>Comisión 52</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 52.</p>
+          </a>
+          <a class="card" href="comision53.html">
+            <span class="tag">Comisión 53</span>
+            <h3>Comisión 53</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 53.</p>
+          </a>
+          <a class="card" href="comision54.html">
+            <span class="tag">Comisión 54</span>
+            <h3>Comisión 54</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 54.</p>
+          </a>
+          <a class="card" href="comision55.html">
+            <span class="tag">Comisión 55</span>
+            <h3>Comisión 55</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 55.</p>
+          </a>
+          <a class="card" href="comision56.html">
+            <span class="tag">Comisión 56</span>
+            <h3>Comisión 56</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 56.</p>
+          </a>
+          <a class="card" href="comision57.html">
+            <span class="tag">Comisión 57</span>
+            <h3>Comisión 57</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 57.</p>
+          </a>
+          <a class="card" href="comision58.html">
+            <span class="tag">Comisión 58</span>
+            <h3>Comisión 58</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 58.</p>
+          </a>
+          <a class="card" href="comision59.html">
+            <span class="tag">Comisión 59</span>
+            <h3>Comisión 59</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 59.</p>
+          </a>
+          <a class="card" href="comision60.html">
+            <span class="tag">Comisión 60</span>
+            <h3>Comisión 60</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 60.</p>
+          </a>
+          <a class="card" href="comision61.html">
+            <span class="tag">Comisión 61</span>
+            <h3>Comisión 61</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 61.</p>
+          </a>
+          <a class="card" href="comision62.html">
+            <span class="tag">Comisión 62</span>
+            <h3>Comisión 62</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 62.</p>
+          </a>
+          <a class="card" href="comision63.html">
+            <span class="tag">Comisión 63</span>
+            <h3>Comisión 63</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 63.</p>
+          </a>
+          <a class="card" href="comision64.html">
+            <span class="tag">Comisión 64</span>
+            <h3>Comisión 64</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 64.</p>
+          </a>
+          <a class="card" href="comision65.html">
+            <span class="tag">Comisión 65</span>
+            <h3>Comisión 65</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 65.</p>
+          </a>
+          <a class="card" href="comision66.html">
+            <span class="tag">Comisión 66</span>
+            <h3>Comisión 66</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 66.</p>
+          </a>
+          <a class="card" href="comision67.html">
+            <span class="tag">Comisión 67</span>
+            <h3>Comisión 67</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 67.</p>
+          </a>
+          <a class="card" href="comision68.html">
+            <span class="tag">Comisión 68</span>
+            <h3>Comisión 68</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 68.</p>
+          </a>
+          <a class="card" href="comision69.html">
+            <span class="tag">Comisión 69</span>
+            <h3>Comisión 69</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 69.</p>
+          </a>
+          <a class="card" href="comision70.html">
+            <span class="tag">Comisión 70</span>
+            <h3>Comisión 70</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 70.</p>
+          </a>
+          <a class="card" href="comision71.html">
+            <span class="tag">Comisión 71</span>
+            <h3>Comisión 71</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 71.</p>
+          </a>
+          <a class="card" href="comision72.html">
+            <span class="tag">Comisión 72</span>
+            <h3>Comisión 72</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 72.</p>
+          </a>
+          <a class="card" href="comision73.html">
+            <span class="tag">Comisión 73</span>
+            <h3>Comisión 73</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 73.</p>
+          </a>
+          <a class="card" href="comision74.html">
+            <span class="tag">Comisión 74</span>
+            <h3>Comisión 74</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 74.</p>
+          </a>
+          <a class="card" href="comision75.html">
+            <span class="tag">Comisión 75</span>
+            <h3>Comisión 75</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 75.</p>
+          </a>
+          <a class="card" href="comision76.html">
+            <span class="tag">Comisión 76</span>
+            <h3>Comisión 76</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 76.</p>
+          </a>
+          <a class="card" href="comision77.html">
+            <span class="tag">Comisión 77</span>
+            <h3>Comisión 77</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 77.</p>
+          </a>
+          <a class="card" href="comision78.html">
+            <span class="tag">Comisión 78</span>
+            <h3>Comisión 78</h3>
+            <p>Acceso al bloque o contenedor correspondiente a la comisión 78.</p>
+          </a>
+        </div>
+
+        <div class="note">
+          Si preferís otra estructura de nombres, por ejemplo <strong>bloque0_comision01.html</strong> o una carpeta específica, después se puede cambiar de una sola vez.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    search.addEventListener('input', function(){
+      const term = this.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
